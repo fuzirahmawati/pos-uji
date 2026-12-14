@@ -3,233 +3,440 @@
 @section('content')
 
 <style>
-    /* =========================
-       HALAMAN TAMBAH KATEGORI
-    ========================= */
+    /* HALAMAN TAMBAH KATEGORI */
 
-    .category-create-page {
-        background: #f5f7fb;
+    .create-category-page {
         min-height: calc(100vh - 70px);
-        padding: 40px 50px;
+        background: #faf6f1;
+        padding: 40px 45px;
+        box-sizing: border-box;
     }
 
-    .create-header {
-        margin-bottom: 25px;
+    .create-category-container {
+        max-width: 900px;
+        margin: 0 auto;
+        width: 100%;
     }
 
-    .create-title {
+    /* HEADER */
+
+    .create-category-header {
+        margin-bottom: 28px;
+    }
+
+    .create-category-header h1 {
         margin: 0;
         font-size: 30px;
-        font-weight: 700;
-        color: #102a56;
+        font-weight: 800;
+        color: #713b25;
+        letter-spacing: -0.5px;
     }
 
-    .create-subtitle {
+    .create-category-header p {
         margin-top: 8px;
-        color: #64748b;
-        font-size: 15px;
+        margin-bottom: 0;
+        color: #927866;
+        font-size: 14px;
     }
 
-    /* =========================
-       CARD FORM
-    ========================= */
+    /* CARD */
 
-    .form-card {
-        background: white;
-        border: 1px solid #e2e8f0;
-        border-radius: 15px;
-        box-shadow: 0 5px 18px rgba(15, 23, 42, .05);
-        padding: 30px;
-        max-width: 100%;
+    .create-category-card {
+        background: #ffffff;
+        border: 1px solid #eee2d6;
+        border-radius: 18px;
+        padding: 32px;
+        box-shadow: 0 8px 25px rgba(112, 60, 35, .07);
     }
 
-    .form-card-title {
-        margin: 0 0 25px;
-        font-size: 19px;
+    .create-category-card-header {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        padding-bottom: 24px;
+        margin-bottom: 28px;
+        border-bottom: 1px solid #f0e7df;
+    }
+
+    .create-category-icon {
+        width: 52px;
+        height: 52px;
+        border-radius: 14px;
+        background: #fff0e7;
+        color: #bd542d;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 23px;
+        flex-shrink: 0;
+    }
+
+    .create-category-title {
+        margin: 0;
+        font-size: 20px;
         font-weight: 700;
-        color: #102a56;
+        color: #713b25;
     }
 
-    .form-group {
-        margin-bottom: 24px;
+    .create-category-description {
+        margin-top: 5px;
+        color: #9b8170;
+        font-size: 13px;
     }
 
-    .form-label {
+    /* FORM */
+
+    .category-form-group {
+        margin-bottom: 23px;
+    }
+
+    .category-form-group label {
         display: block;
         margin-bottom: 9px;
         font-size: 14px;
         font-weight: 600;
-        color: #334155;
+        color: #67432f;
     }
 
-    .form-input {
+    .category-input {
         width: 100%;
         height: 48px;
         padding: 0 14px;
-        border: 1px solid #cbd5e1;
-        border-radius: 9px;
-        outline: none;
+        border: 1px solid #e5d7ca;
+        border-radius: 10px;
+        background: #fffdfb;
+        color: #493326;
         font-size: 14px;
-        color: #1e293b;
-        background: white;
+        outline: none;
         box-sizing: border-box;
-        transition: .2s;
+        transition: all .2s ease;
     }
 
-    .form-input:focus {
-        border-color: #4f46e5;
-        box-shadow: 0 0 0 3px rgba(79, 70, 229, .10);
+    .category-input::placeholder {
+        color: #b9a99c;
     }
 
-    .form-input::placeholder {
-        color: #94a3b8;
+    .category-input:focus {
+        border-color: #c45a32;
+        background: #ffffff;
+        box-shadow: 0 0 0 3px rgba(196, 90, 50, .12);
     }
 
-    /* =========================
-       BUTTON
-    ========================= */
+    /* ERROR */
 
-    .form-actions {
+    .category-error {
+        margin-top: 7px;
+        font-size: 12px;
+        color: #dc2626;
+    }
+
+    .category-input.is-invalid {
+        border-color: #dc2626;
+    }
+
+    /* BUTTON */
+
+    .category-actions {
         display: flex;
         align-items: center;
-        gap: 10px;
-        margin-top: 5px;
+        justify-content: flex-end;
+        gap: 12px;
+        margin-top: 30px;
+        padding-top: 22px;
+        border-top: 1px solid #f0e7df;
     }
 
-    .btn-save {
-        background: #4f46e5;
-        color: white;
+    .category-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 125px;
+        height: 46px;
+        padding: 0 22px;
         border: none;
-        border-radius: 8px;
-        padding: 11px 22px;
+        border-radius: 10px;
         font-size: 14px;
-        font-weight: 600;
-        cursor: pointer;
-        transition: .2s;
-        box-shadow: 0 4px 10px rgba(79, 70, 229, .18);
-    }
-
-    .btn-save:hover {
-        background: #4338ca;
-        transform: translateY(-1px);
-    }
-
-    .btn-back {
-        background: #64748b;
-        color: white;
-        border: none;
-        border-radius: 8px;
-        padding: 11px 22px;
-        font-size: 14px;
-        font-weight: 600;
+        font-weight: 700;
         text-decoration: none;
-        transition: .2s;
+        cursor: pointer;
+        transition: all .2s ease;
     }
 
-    .btn-back:hover {
-        background: #475569;
+    .category-btn-save {
+        background: linear-gradient(135deg, #b94e2b, #d16a3c);
+        color: white;
+        box-shadow: 0 4px 12px rgba(185, 78, 43, .20);
     }
 
-    /* =========================
-       ERROR
-    ========================= */
-
-    .error-message {
-        margin-top: 7px;
-        color: #dc2626;
-        font-size: 13px;
+    .category-btn-save:hover {
+        background: linear-gradient(135deg, #a94325, #bd572f);
+        color: white;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 15px rgba(185, 78, 43, .25);
     }
 
-    /* Responsive */
+    .category-btn-back {
+        background: #fff8f2;
+        color: #89583e;
+        border: 1px solid #ead8c9;
+    }
+
+    .category-btn-back:hover {
+        background: #f8eadf;
+        color: #89583e;
+    }
+
+    /* ==============================
+       DARK COFFEE - TAMBAH KATEGORI
+    ============================== */
+
+    body[data-theme="dark"] .create-category-page {
+        background: #1C1917;
+    }
+
+    body[data-theme="dark"] .create-category-header h1,
+    body[data-theme="dark"] .create-category-title {
+        color: #F5EDE6;
+    }
+
+    body[data-theme="dark"] .create-category-header p,
+    body[data-theme="dark"] .create-category-description {
+        color: #B7A397;
+    }
+
+    body[data-theme="dark"] .create-category-card {
+        background: #29211D;
+        border-color: #594438;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, .2);
+    }
+
+    body[data-theme="dark"] .create-category-card-header {
+        border-bottom-color: #594438;
+    }
+
+    body[data-theme="dark"] .create-category-icon {
+        background: #594438;
+        color: #E5C8AF;
+    }
+
+    body[data-theme="dark"] .category-form-group label {
+        color: #E5C8AF;
+    }
+
+    /* WARNA INPUT DARK MODE */
+
+    body[data-theme="dark"] .category-input {
+        background: #382820 !important;
+        background-color: #382820 !important;
+        border: 1px solid #594438 !important;
+        color: #F5EDE6 !important;
+        -webkit-text-fill-color: #F5EDE6 !important;
+        caret-color: #F5EDE6;
+    }
+
+    body[data-theme="dark"] .category-input::placeholder {
+        color: #A99486 !important;
+        -webkit-text-fill-color: #A99486 !important;
+    }
+
+    body[data-theme="dark"] .category-input:focus {
+        background: #382820 !important;
+        background-color: #382820 !important;
+        border-color: #B77B4B !important;
+        box-shadow: 0 0 0 3px rgba(183, 123, 75, .18);
+    }
+
+    /* CHROME AUTOFILL */
+
+    body[data-theme="dark"] .category-input:-webkit-autofill,
+    body[data-theme="dark"] .category-input:-webkit-autofill:hover,
+    body[data-theme="dark"] .category-input:-webkit-autofill:focus,
+    body[data-theme="dark"] .category-input:-webkit-autofill:active {
+        -webkit-box-shadow: 0 0 0 1000px #382820 inset !important;
+        box-shadow: 0 0 0 1000px #382820 inset !important;
+        -webkit-text-fill-color: #F5EDE6 !important;
+        caret-color: #F5EDE6 !important;
+        border-color: #594438 !important;
+    }
+
+    body[data-theme="dark"] .category-error {
+        color: #FF9B91;
+    }
+
+    body[data-theme="dark"] .category-input.is-invalid {
+        border-color: #FF756A !important;
+    }
+
+    body[data-theme="dark"] .category-actions {
+        border-top-color: #594438;
+    }
+
+    body[data-theme="dark"] .category-btn-save {
+        background: linear-gradient(135deg, #805337, #A8734C);
+        color: #FFF;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, .2);
+    }
+
+    body[data-theme="dark"] .category-btn-save:hover {
+        background: #A8734C;
+        color: #FFF;
+    }
+
+    body[data-theme="dark"] .category-btn-back {
+        background: #382820;
+        color: #E5C8AF;
+        border-color: #594438;
+    }
+
+    body[data-theme="dark"] .category-btn-back:hover {
+        background: #594438;
+        color: #FFF;
+    }
+
+    /* RESPONSIVE */
+
     @media (max-width: 768px) {
-        .category-create-page {
+
+        .create-category-page {
             padding: 25px 15px;
         }
 
-        .form-card {
+        .create-category-card {
             padding: 22px;
         }
 
-        .create-title {
+        .create-category-header h1 {
             font-size: 25px;
+        }
+
+        .category-actions {
+            flex-direction: column-reverse;
+            align-items: stretch;
+        }
+
+        .category-btn {
+            width: 100%;
         }
     }
 </style>
 
 
-<div class="category-create-page">
+<div class="create-category-page">
 
-    {{-- HEADER --}}
-    <div class="create-header">
+    <div class="create-category-container">
 
-        <h1 class="create-title">
-            Tambah Kategori
-        </h1>
+        {{-- HEADER --}}
+        <div class="create-category-header">
 
-        <p class="create-subtitle">
-            Tambahkan kategori baru untuk mengelompokkan produk.
-        </p>
+            <h1>
+                Tambah Kategori
+            </h1>
 
-    </div>
+            <p>
+                Tambahkan kategori baru untuk mengelompokkan produk.
+            </p>
 
-
-    {{-- FORM CARD --}}
-    <div class="form-card">
-
-        <h2 class="form-card-title">
-            Informasi Kategori
-        </h2>
+        </div>
 
 
-        <form action="{{ route('categories.store') }}" method="POST">
+        {{-- CARD --}}
+        <div class="create-category-card">
 
-            @csrf
+            {{-- CARD HEADER --}}
+            <div class="create-category-card-header">
 
+                <div class="create-category-icon">
+                    🏷️
+                </div>
 
-            {{-- NAMA KATEGORI --}}
-            <div class="form-group">
+                <div>
 
-                <label for="name" class="form-label">
-                    Nama Kategori
-                </label>
+                    <h2 class="create-category-title">
+                        Informasi Kategori
+                    </h2>
 
-                <input
-                    type="text"
-                    id="name"
-                    name="name"
-                    value="{{ old('name') }}"
-                    placeholder="Contoh: Makanan"
-                    class="form-input"
-                    required
-                >
-
-                @error('name')
-                    <div class="error-message">
-                        {{ $message }}
+                    <div class="create-category-description">
+                        Tambahkan informasi kategori produk baru.
                     </div>
-                @enderror
+
+                </div>
 
             </div>
 
 
-            {{-- BUTTON --}}
-            <div class="form-actions">
+            {{-- FORM --}}
+            <form action="{{ route('categories.store') }}" method="POST">
 
-                <button type="submit" class="btn-save">
-                    💾 Simpan
-                </button>
+                @csrf
 
-                <a href="{{ route('categories.index') }}"
-                   class="btn-back">
-                    ← Kembali
-                </a>
+                {{-- NAMA KATEGORI --}}
+                <div class="category-form-group">
 
-            </div>
+                    <label for="name">
+                        Nama Kategori
+                    </label>
 
-        </form>
+                    <input
+                        type="text"
+                        name="name"
+                        id="name"
+                        value="{{ old('name') }}"
+                        class="category-input @error('name') is-invalid @enderror"
+                        placeholder="Masukkan nama kategori"
+                        autocomplete="off"
+                        required
+                    >
+
+                    @error('name')
+                        <div class="category-error">
+                            {{ $message }}
+                        </div>
+                    @enderror
+
+                </div>
+
+
+                {{-- BUTTON --}}
+                <div class="category-actions">
+
+                    <a
+                        href="{{ route('categories.index') }}"
+                        class="category-btn category-btn-back"
+                    >
+                        ← Kembali
+                    </a>
+
+                    <button
+                        type="submit"
+                        class="category-btn category-btn-save"
+                    >
+                        ✓ Simpan
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
 
     </div>
 
 </div>
+
+
+{{-- VALIDASI INPUT NAMA KATEGORI --}}
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+    const inputNamaKategori = document.getElementById('name');
+
+    if (inputNamaKategori) {
+        inputNamaKategori.addEventListener('input', function () {
+            this.value = this.value.replace(/[^\p{L}\s]/gu, '');
+        });
+    }
+
+});
+</script>
 
 @endsection

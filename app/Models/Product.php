@@ -13,9 +13,11 @@ class Product extends Model
         'category_id',
         'sku',
         'name',
+        'image_path',
         'purchase_price',
         'sell_price',
         'stock',
+        'minimum_stock',
         'unit',
         'is_active',
     ];
@@ -33,5 +35,10 @@ class Product extends Model
     public function stockMovements()
     {
         return $this->hasMany(StockMovement::class);
+    }
+
+    public function variants()
+    {
+        return $this->hasMany(ProductVariant::class);
     }
 }
