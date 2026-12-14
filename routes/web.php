@@ -20,9 +20,20 @@ Route::get('/', function () {
     return redirect()->route('login');
 });
 
+// Pengalihan dashboard sesuai role
 Route::get('/dashboard', [DashboardController::class, 'index'])
     ->middleware('auth')
     ->name('dashboard');
+
+// Dashboard Admin
+Route::get('/admin/dashboard', [DashboardController::class, 'admin'])
+    ->middleware(['auth', 'role:admin'])
+    ->name('admin.dashboard');
+
+// Dashboard Kasir
+Route::get('/kasir/dashboard', [DashboardController::class, 'kasir'])
+    ->middleware(['auth', 'role:kasir'])
+    ->name('kasir.dashboard');
 
 Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::resource('products', ProductController::class);

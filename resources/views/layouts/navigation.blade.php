@@ -258,9 +258,9 @@
     {{-- HEADER MOBILE --}}
     <div class="lr-mobile-header">
 
-        <a href="{{ route('dashboard') }}"
-           class="lr-brand"
-           style="padding:0;border:0;">
+        <a href="{{ route(strcasecmp(auth()->user()->role->name ?? '', 'admin') === 0 ? 'admin.dashboard' : 'kasir.dashboard') }}"
+            class="lr-brand"
+            style="padding:0;border:0;">
 
             <div class="lr-brand-icon">
                 <svg width="26" height="26" viewBox="0 0 24 24"
@@ -299,7 +299,7 @@
            :class="{ 'mobile-open': open }">
 
         {{-- LOGO --}}
-        <a href="{{ route('dashboard') }}" class="lr-brand">
+        <a href="{{ route(strcasecmp(auth()->user()->role->name ?? '', 'admin') === 0 ? 'admin.dashboard' : 'kasir.dashboard') }}" class="lr-brand">
 
             <div class="lr-brand-icon">
                 <svg width="26" height="26" viewBox="0 0 24 24"
@@ -327,8 +327,8 @@
         <div class="lr-menu">
 
             {{-- DASHBOARD --}}
-            <a href="{{ route('dashboard') }}"
-               class="lr-menu-link {{ request()->routeIs('dashboard') ? 'active' : '' }}">
+            <a href="{{ route(strcasecmp(auth()->user()->role->name ?? '', 'admin') === 0 ? 'admin.dashboard' : 'kasir.dashboard') }}"
+               class="lr-menu-link {{ request()->routeIs('admin.dashboard', 'kasir.dashboard') ? 'active' : '' }}">
 
                 <svg class="lr-menu-icon" viewBox="0 0 24 24"
                      fill="none" stroke="currentColor" stroke-width="1.8">
