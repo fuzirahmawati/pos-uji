@@ -21,9 +21,26 @@ class StoreCategoryRequest extends FormRequest
      * @return array<string, ValidationRule|array<mixed>|string>
      */
     public function rules(): array
-{
-    return [
-        'name' => 'required|string|max:255|unique:categories,name',
-    ];
-}
+
+    {
+        return [
+            'name' => [
+                'required',
+                'string',
+                'max:255',
+                'regex:/^[\pL\s]+$/u',
+                'unique:categories,name',
+            ],
+        ];
+    }
+
+    public function messages(): array
+    {
+        return [
+            'name.required' => 'Nama kategori wajib diisi.',
+            'name.regex' => 'Nama kategori hanya boleh menggunakan huruf dan spasi.',
+            'name.unique' => 'Nama kategori sudah digunakan.',
+            'name.max' => 'Nama kategori maksimal 255 karakter.',
+        ];
+    }
 }

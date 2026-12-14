@@ -7,13 +7,11 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Redirect;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\View\View;
 
 class ProfileController extends Controller
 {
-    /**
-     * Display the user's profile form.
-     */
     public function edit(Request $request): View
     {
         return view('profile.edit', [
@@ -21,9 +19,6 @@ class ProfileController extends Controller
         ]);
     }
 
-    /**
-     * Update the user's profile information.
-     */
     public function update(ProfileUpdateRequest $request): RedirectResponse
     {
         $request->user()->fill($request->validated());
@@ -34,12 +29,64 @@ class ProfileController extends Controller
 
         $request->user()->save();
 
-        return Redirect::route('profile.edit')->with('status', 'profile-updated');
+        return Redirect::route('profile.edit')
+            ->with('status', 'profile-updated');
     }
 
-    /**
-     * Delete the user's account.
-     */
+    // Upload dan ganti foto profil
+    public function updatePhoto(Request $request): RedirectResponse
+    {
+        $request->validate([
+            'profile_photo' => [
+                'required',
+                'image',
+                'mimes:jpg,jpeg,png,webp',
+                'max:2048',
+            ],
+        ]);
+
+        $user = $request->user();
+
+        $oldPhoto = $user->profile_photo_path;
+
+        $path = $request->file('profile_photo')
+            ->store('profile-photos', 'public');
+
+        if (!$path) {
+            return Redirect::route('profile.edit')
+                ->with('error', 'Gagal mengunggah foto profil.');
+        }
+
+        $user->profile_photo_path = $path;
+        $user->save();
+
+        if ($oldPhoto) {
+            Storage::disk('public')->delete($oldPhoto);
+        }
+
+        return Redirect::route('profile.edit')
+            ->with('success', 'Foto profil berhasil diperbarui.');
+    }
+
+    // Hapus foto profil
+    public function deletePhoto(Request $request): RedirectResponse
+    {
+        $user = $request->user();
+
+        if ($user->profile_photo_path) {
+            Storage::disk('public')->delete(
+                $user->profile_photo_path
+            );
+
+            $user->profile_photo_path = null;
+            $user->save();
+        }
+
+        return Redirect::route('profile.edit')
+            ->with('success', 'Foto profil berhasil dihapus.');
+    }
+
+    // Hapus akun
     public function destroy(Request $request): RedirectResponse
     {
         $request->validateWithBag('userDeletion', [

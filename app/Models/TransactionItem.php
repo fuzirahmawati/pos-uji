@@ -12,8 +12,10 @@ class TransactionItem extends Model
     'transaction_id',
     'product_id',
     'price',
+    'cost_price',
     'quantity',
     'subtotal',
+    'note',
 ];
 
     public function transaction()
@@ -24,5 +26,10 @@ class TransactionItem extends Model
     public function product()
     {
         return $this->belongsTo(Product::class);
+    }
+
+    public function variants()
+    {
+        return $this->hasMany(TransactionItemVariant::class);
     }
 }

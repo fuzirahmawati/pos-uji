@@ -12,7 +12,7 @@ use Illuminate\Notifications\Notifiable;
 use App\Models\Transaction;
 use App\Models\Role;
 
-#[Fillable(['role_id', 'name', 'email', 'password'])]
+#[Fillable(['role_id', 'name', 'email', 'password', 'profile_photo_path', 'theme'])]
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable
 {
@@ -40,5 +40,10 @@ class User extends Authenticatable
 public function transactions()
 {
     return $this->hasMany(Transaction::class);
+}
+
+public function refunds()
+{
+    return $this->hasMany(Refund::class);
 }
 }

@@ -19,6 +19,7 @@ class UpdateCategoryRequest extends FormRequest
                 'required',
                 'string',
                 'max:255',
+                'regex:/^[\pL\s]+$/u',
                 Rule::unique('categories', 'name')->ignore($this->category),
             ],
         ];
@@ -30,6 +31,7 @@ class UpdateCategoryRequest extends FormRequest
             'name.required' => 'Nama kategori wajib diisi.',
             'name.unique' => 'Nama kategori sudah digunakan.',
             'name.max' => 'Nama kategori maksimal 255 karakter.',
+            'name.regex' => 'Nama kategori hanya boleh menggunakan huruf dan spasi.',
         ];
     }
 }

@@ -1,3 +1,4 @@
+<div class="product-shared-fields">
 <div class="mb-4">
     <label class="block font-medium mb-2">Kategori</label>
 
@@ -16,6 +17,34 @@
         <p class="text-red-500 text-sm">{{ $message }}</p>
     @enderror
 </div>
+
+<style>
+    .product-shared-fields label {
+        color: #E5C8AF;
+        font-size: 14px;
+        font-weight: 600;
+    }
+
+    .product-shared-fields select,
+    .product-shared-fields input {
+        background: #382820;
+        color: #F5EDE6;
+        border: 1px solid #594438;
+        border-radius: 8px;
+        padding: 10px 12px;
+        outline: none;
+    }
+
+    .product-shared-fields select:focus,
+    .product-shared-fields input:focus {
+        border-color: #B77B4B;
+    }
+
+    .product-shared-fields .text-red-500 {
+        color: #FCA5A5;
+        margin-top: 5px;
+    }
+</style>
 
 <div class="mb-4">
     <label class="block font-medium mb-2">SKU</label>
